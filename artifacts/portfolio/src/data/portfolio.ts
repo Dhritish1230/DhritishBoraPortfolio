@@ -55,6 +55,93 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "commodity-price-forecasting-agent",
+    title: "Commodity Price Forecasting Agent",
+    client: "Independent Research",
+    year: "2026",
+    category: "Time Series · Deep Learning · Power BI",
+    summary:
+      "Multi-model silver price forecasting engine combining LSTM, ARIMA/SARIMA, Prophet and XGBoost across 25+ years of OHLCV data — wired into Power BI dashboards with advanced DAX for portfolio monitoring and trade-signal generation.",
+    cover: "07",
+    metrics: [
+      { value: "25Y+", label: "OHLCV history" },
+      { value: "4-Model", label: "Ensemble" },
+      { value: "Live", label: "Trade signals" },
+    ],
+    problem:
+      "Traders relying on single-model forecasts faced regime-shift blind spots and inconsistent silver price signals across volatility cycles spanning two decades of market data.",
+    approach: [
+      "Engineered an ensemble forecasting pipeline blending LSTM deep nets, ARIMA / SARIMA, Facebook Prophet, and XGBoost over 25+ years of silver OHLCV data.",
+      "Built backtesting harness that scored each model across regimes (trending, ranging, crisis) and weighted contributions dynamically.",
+      "Designed Power BI dashboards using advanced DAX measures for portfolio P&L, drawdown, and live signal monitoring.",
+      "Codified trade-signal logic: confidence-weighted directional calls with risk-sized position sizing.",
+    ],
+    outcome: [
+      "Robust multi-model ensemble outperforming any single forecaster across 25-year backtest.",
+      "Real-time Power BI cockpit for portfolio P&L, signals, and drawdown.",
+      "Reusable forecasting framework portable to other commodities.",
+    ],
+    stack: ["Python", "LSTM", "ARIMA / SARIMA", "Prophet", "XGBoost", "Power BI", "Advanced DAX"],
+  },
+  {
+    slug: "forex-trading-signal-ai-agent",
+    title: "Forex Trading Signal AI Agent",
+    client: "Independent Research",
+    year: "2026",
+    category: "Reinforcement Learning · Quant · Power BI",
+    summary:
+      "Reinforcement-learning agent that generates live forex signals across multiple currency pairs, paired with Power BI dashboards (advanced DAX) for real-time signal monitoring, risk management and performance attribution.",
+    cover: "08",
+    metrics: [
+      { value: "RL Agent", label: "Self-improving" },
+      { value: "Multi-Pair", label: "FX coverage" },
+      { value: "Real-time", label: "Attribution" },
+    ],
+    problem:
+      "Forex strategies built on static rules degrade fast as volatility and regime change — manual tuning could not keep up with multiple currency pairs operating concurrently.",
+    approach: [
+      "Designed a reinforcement-learning environment over historical forex tick + bar data with reward shaping for risk-adjusted returns.",
+      "Trained agents per currency pair using policy-gradient methods, then ensembled across pairs.",
+      "Wrapped the policy in a signal API feeding execution + monitoring layers.",
+      "Built Power BI dashboards (advanced DAX) for signal flow, drawdown, exposure and per-pair attribution in real time.",
+    ],
+    outcome: [
+      "Adaptive RL agent generating multi-pair forex signals with risk-aware sizing.",
+      "Real-time Power BI command center for monitoring, risk and attribution.",
+      "Framework hot-swappable between symbols and timeframes.",
+    ],
+    stack: ["Python", "Reinforcement Learning", "PyTorch", "Forex Quant", "Power BI", "Advanced DAX"],
+  },
+  {
+    slug: "convexity-sensitivity-ai-agent",
+    title: "Convexity Sensitivity AI Agent",
+    client: "Fixed-Income Research",
+    year: "2026",
+    category: "Quant Risk · Monte Carlo · ML",
+    summary:
+      "Bond-portfolio duration and convexity engine that stress-tests sensitivity under shifting market conditions using Monte Carlo simulation and ML — implemented across Python, R and Power BI with advanced DAX.",
+    cover: "09",
+    metrics: [
+      { value: "Monte Carlo", label: "Stress engine" },
+      { value: "XGBoost + NN", label: "Risk models" },
+      { value: "Py · R · BI", label: "Polyglot stack" },
+    ],
+    problem:
+      "Fixed-income desks needed a unified view of duration and convexity sensitivities under thousands of plausible rate paths — existing spreadsheets could not keep up with the scenario fan-out.",
+    approach: [
+      "Built Monte Carlo engine generating thousands of yield-curve paths to stress duration and convexity.",
+      "Trained XGBoost and neural-network models to predict convexity sensitivity from portfolio + macro features.",
+      "Implemented analytics in Python and R, with shared outputs piped into Power BI dashboards using advanced DAX.",
+      "Delivered scenario explorer for portfolio managers to interrogate base / mild / severe regimes.",
+    ],
+    outcome: [
+      "Unified convexity / duration cockpit across thousands of simulated paths.",
+      "ML-augmented sensitivity prediction faster than full revaluation.",
+      "Cross-language workflow (Python + R + Power BI) auditable end-to-end.",
+    ],
+    stack: ["Python", "R", "Monte Carlo Simulation", "XGBoost", "Neural Networks", "Power BI", "Advanced DAX"],
+  },
+  {
     slug: "securitisation-risk-assessment",
     title: "Securitisation Risk Assessment System",
     client: "Financial Services Client",
