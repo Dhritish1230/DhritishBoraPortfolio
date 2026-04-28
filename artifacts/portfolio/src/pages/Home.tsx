@@ -3,14 +3,13 @@ import Marquee from "@/components/Marquee";
 import SkillsMarquee from "@/components/SkillsMarquee";
 import Reveal from "@/components/Reveal";
 import WordReveal from "@/components/WordReveal";
-import ProjectRow from "@/components/ProjectRow";
 import WhatIDo from "@/components/WhatIDo";
 import Tilt3D from "@/components/Tilt3D";
 import ProjectGallery from "@/components/ProjectGallery";
+import ExperienceTimeline from "@/components/ExperienceTimeline";
 import { profile, projects } from "@/data/portfolio";
 
 export default function Home() {
-  const featured = projects.slice(0, 3);
   return (
     <>
       {/* HERO */}
@@ -68,35 +67,9 @@ export default function Home() {
 
       <WhatIDo />
 
-      <ProjectGallery projects={featured} />
+      <ProjectGallery projects={projects} />
 
-      {/* SELECTED WORK */}
-      <section className="px-6 md:px-10 py-24 md:py-32 border-t hairline">
-        <div className="grid grid-cols-12 gap-6 mb-16">
-          <p className="label-mono col-span-12 md:col-span-2">/ 03 — Selected Work</p>
-          <WordReveal
-            as="h2"
-            className="col-span-12 md:col-span-9 font-display text-5xl md:text-7xl leading-[0.95]"
-            text="Recent projects shipped at scale."
-            stagger={80}
-          />
-        </div>
-
-        <ul className="border-t hairline">
-          {featured.map((p, i) => (
-            <ProjectRow key={p.slug} project={p} index={i} size="md" />
-          ))}
-        </ul>
-
-        <Reveal className="mt-12">
-          <Link
-            to="/work"
-            className="font-mono-ui text-xs uppercase tracking-[0.2em] border-b hairline pb-1 hover:text-accent transition-colors"
-          >
-            View all projects →
-          </Link>
-        </Reveal>
-      </section>
+      <ExperienceTimeline />
 
       {/* CONTACT / INQUIRE */}
       <section
@@ -112,7 +85,7 @@ export default function Home() {
           }}
         />
         <div className="grid grid-cols-12 gap-6 mb-16">
-          <p className="label-mono col-span-12 md:col-span-2">/ 04 — Contact</p>
+          <p className="label-mono col-span-12 md:col-span-2">/ 05 — Contact</p>
           <p className="label-mono col-span-12 md:col-span-3 md:col-start-10 md:text-right">
             Open to opportunities
           </p>
