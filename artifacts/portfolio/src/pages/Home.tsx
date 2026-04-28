@@ -67,7 +67,7 @@ export default function Home() {
 
       <WhatIDo />
 
-      <ProjectGallery projects={projects} />
+      <ProjectGallery projects={projects.slice(0, 3)} totalCount={projects.length} />
 
       <ExperienceTimeline />
 

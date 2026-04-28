@@ -14,11 +14,14 @@ import WordReveal from "./WordReveal";
 
 type Props = {
   projects: Project[];
+  totalCount?: number;
 };
 
 const CYCLE_MS = 6500;
 
-export default function ProjectGallery({ projects }: Props) {
+export default function ProjectGallery({ projects, totalCount }: Props) {
+  const total = totalCount ?? projects.length;
+  const hasMore = total > projects.length;
   const { reduced } = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -118,7 +121,7 @@ export default function ProjectGallery({ projects }: Props) {
         <div className="col-span-12 md:col-span-1 flex md:justify-end items-start">
           <p className="label-mono">
             <span className="text-foreground">{String(projects.length).padStart(2, "0")}</span>
-            <span className="opacity-50"> Cases</span>
+            <span className="opacity-50"> / {String(total).padStart(2, "0")}</span>
           </p>
         </div>
       </div>
@@ -451,15 +454,30 @@ export default function ProjectGallery({ projects }: Props) {
             })}
           </ul>
 
-          <div className="flex items-center justify-between text-[10px] font-mono-ui uppercase tracking-[0.22em] text-muted-foreground">
-            <span>{hoverIndex === null ? "Auto-cycling" : "Held"}</span>
+          {/* Show more CTA — full-width hairline row that mirrors the index list */}
+          {hasMore && (
             <Link
               to="/work"
               data-cursor="hover"
-              className="hover:text-foreground transition-colors border-b hairline pb-1"
+              className="group block border-y hairline -mt-px hover:bg-foreground/[0.04] transition-colors"
             >
-              View archive →
+              <div className="grid grid-cols-12 gap-3 md:gap-6 items-baseline py-5 md:py-7 px-2 md:px-4">
+                <span className="label-mono col-span-2 md:col-span-1 text-accent">→</span>
+                <h4 className="col-span-10 md:col-span-7 font-display text-xl md:text-3xl lg:text-4xl leading-[0.98] italic font-light transition-transform duration-500 group-hover:translate-x-1 md:group-hover:translate-x-3">
+                  Show all projects
+                </h4>
+                <span className="hidden md:block md:col-span-3 text-[10px] font-mono-ui uppercase tracking-[0.2em] text-muted-foreground">
+                  Full archive
+                </span>
+                <span className="hidden md:block md:col-span-1 text-[10px] font-mono-ui uppercase tracking-[0.2em] md:text-right text-foreground">
+                  +{total - projects.length}
+                </span>
+              </div>
             </Link>
+          )}
+
+          <div className="flex items-center justify-between text-[10px] font-mono-ui uppercase tracking-[0.22em] text-muted-foreground">
+            <span>{hoverIndex === null ? "Auto-cycling" : "Held"}</span>
             <div className="flex items-center gap-1.5">
               <button
                 onClick={prev}
